@@ -1,0 +1,57 @@
+:root { --kirmizi: #DC3428; --koyu-kirmizi: #A51C13; --kagit: #F6F2EC; --murekkep: #26221F; --soluk: #6E6560; --cizgi: #DDD5CB; --yumusak: cubic-bezier(.22, .8, .18, 1); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--koyu-kirmizi); -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+body { font-family: Archivo, "Segoe UI", system-ui, sans-serif; color: var(--murekkep); -webkit-font-smoothing: antialiased; }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Bir ekran boyu kaydırma payı: film başlayınca kendi akar */
+.giris { position: relative; height: 200svh; background: var(--kagit); }
+.film { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+.film picture, .film img, .film canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.film img { object-fit: cover; }
+.film.canli img { visibility: hidden; }
+.film.bitti { visibility: hidden; }
+.golge { position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(to top, rgb(110 14 8 / .72), rgb(110 14 8 / 0)); opacity: var(--ipucu, 1); }
+
+.ipucu { position: fixed; z-index: 4; left: 0; right: 0; bottom: max(26px, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 12px; color: #fff; font-size: 15px; font-weight: 500; opacity: var(--ipucu, 1); pointer-events: none; }
+.ipucu i { width: 1.5px; height: 44px; background: rgb(255 255 255 / .3); overflow: hidden; position: relative; }
+.ipucu i::after { content: ""; position: absolute; inset: 0; background: #fff; animation: ak 2.1s var(--yumusak) infinite; }
+@keyframes ak { 0% { transform: translateY(-101%); } 60%, 100% { transform: translateY(101%); } }
+.gec { position: fixed; z-index: 5; right: 20px; bottom: max(24px, env(safe-area-inset-bottom)); min-height: 44px; padding: 0 16px; border: 1px solid rgb(255 255 255 / .55); border-radius: 4px; background: rgb(120 18 10 / .45); color: #fff; font: 500 14px/1 inherit; font-family: inherit; cursor: pointer; }
+.gec:hover { background: rgb(120 18 10 / .8); }
+.gec:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.marka:focus-visible { outline: 2px solid var(--kirmizi); outline-offset: 3px; }
+.gec[hidden] { display: none; }
+
+/* Logo: kırılan camın altında, köşede hazır bekler; film bitince en üste çıkar */
+.marka { position: fixed; z-index: 2; left: 32px; top: 26px; width: 158px; visibility: hidden; }
+.marka.gorunur { visibility: visible; }
+.marka img { display: block; width: 100%; height: auto; }
+.marka.yerinde { z-index: 6; }
+
+.ilk-proje { position: sticky; top: 0; z-index: 1; height: 100svh; display: grid; place-items: center; padding: 0 6vw; }
+.ilk-proje .ic { width: 100%; max-width: 1240px; }
+.satir { display: block; overflow: hidden; }
+.satir > span { display: block; transform: translateY(calc((1 - var(--yazi, 0)) * 112%)); }
+h2:focus { outline: none; }
+h2 { font-weight: 500; font-stretch: 118%; font-size: clamp(3.1rem, 11.4vw, 11rem); line-height: 1.02; letter-spacing: -.035em; }
+h2 .satir { padding-bottom: .08em; }
+.alt { margin-top: 1.1rem; font-size: clamp(1.05rem, 1.7vw, 1.5rem); color: var(--soluk); }
+dl { display: flex; flex-wrap: wrap; gap: 1.4rem clamp(2rem, 6vw, 6rem); margin-top: clamp(2.2rem, 6vh, 4.5rem); padding-top: 1.4rem; border-top: 1px solid var(--cizgi); opacity: var(--rakam, 0); }
+dt { font-size: 15px; color: var(--soluk); }
+dd { margin-top: .3rem; font-size: clamp(1.6rem, 2.8vw, 2.5rem); font-weight: 500; font-stretch: 110%; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.devam { min-height: 70svh; display: grid; place-items: center; background: var(--kagit); color: var(--soluk); border-top: 1px solid var(--cizgi); }
+
+@media (max-aspect-ratio: 4/5) {
+  .marka { left: 18px; top: 18px; width: 128px; }
+  .gec { right: 14px; bottom: max(16px, env(safe-area-inset-bottom)); }
+  .ipucu { justify-items: start; left: 20px; }
+}
+/* Az hareket: kendi kendine oynayan ok durur */
+@media (prefers-reduced-motion: reduce) { .ipucu i::after { animation: none; } }
+/* Yatay telefon */
+@media (max-height: 480px) { .marka { top: 14px; left: 20px; width: 104px; } .ilk-proje { padding-top: 48px; } h2 { font-size: min(11.4vw, 21vh); } dl { margin-top: 1rem; padding-top: .8rem; } .alt { margin-top: .4rem; } }
+/* JavaScript kapalıysa ya da betik inmezse: vinç resmi, altında düz sayfa */
+.filmsiz .giris { height: auto; } .filmsiz .film { position: relative; height: 100svh; } .filmsiz .gec, .filmsiz .ipucu { display: none; }
+.filmsiz .ilk-proje { position: relative; } .filmsiz .satir > span { transform: none; } .filmsiz dl { opacity: 1; }
